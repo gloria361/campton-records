@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campton Records | Professional Music Production</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --orange: #ff6600;
+  --dark: #080808;
+  --card: #121212;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--dark);
+  color: #fff;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  position: relative;
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+
+.navbar {
+  position: fixed;
+  top: 0; width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(8, 8, 8, 0.95);
+  backdrop-filter: blur(15px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 102, 0, 0.2);
+}
+
+.logo { font-weight: 800; font-size: 24px; letter-spacing: 2px; }
+.logo span { color: var(--orange); }
+
+.nav-links a {
+  color: #eee;
+  text-decoration: none;
+  margin-left: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+.nav-links a:hover { color: var(--orange); }
+
+
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 10%;
+  position: relative;
+  background:
+    radial-gradient(circle at 80% 35%, rgba(255, 102, 0, 0.3) 0%, transparent 45%),
+    linear-gradient(90deg, var(--dark) 30%, rgba(8, 8, 8, 0.5) 100%),
+    url('IMAGES/background.jpg');
+  background-size: cover;
+  background-position: center right;
+}
+
+.hero-content { max-width: 650px; z-index: 2; }
+.hero h1 { font-size: clamp(35px, 8vw, 80px); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+.hero h1 span { color: var(--orange); }
+.hero p { margin: 25px 0; font-size: 18px; color: #bbb; border-left: 4px solid var(--orange); padding-left: 20px; }
+
+
+.hero button, .booking-form button {
+  padding: 18px 45px;
+  background: var(--orange);
+  color: #000;
+  border: 2px solid var(--orange);
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+.hero button:hover, .booking-form button:hover {
+  background: #ffffff;
+  color: #000;
+  border-color: #ffffff;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(255, 102, 0, 0.5);
+}
+
+
+.section { padding: 100px 10%; }
+.section-title { text-align: center; font-size: clamp(30px, 5vw, 45px); margin-bottom: 60px; text-transform: uppercase; letter-spacing: 2px; }
+.section-title span { color: var(--orange); }
+
+
+.about-section { 
+  background: linear-gradient(rgba(12, 12, 12, 0.85), rgba(12, 12, 12, 0.85)), url('IMAGES/about-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  text-align: center; 
+}
+.about-content { max-width: 800px; margin: 0 auto; font-size: 18px; line-height: 1.8; color: #ccc; }
+
+
+#services {
+  background: linear-gradient(rgba(8, 8, 8, 0.9), rgba(8, 8, 8, 0.9)), url('IMAGES/log.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+.service-card {
+  background: var(--card);
+  padding: 50px 35px;
+  border-radius: 8px;
+  border: 1px solid #1a1a1a;
+  transition: 0.4s ease;
+}
+.service-card:hover { border-color: var(--orange); background: #1a1a1a; transform: translateY(-10px); }
+.service-card h3 { color: var(--orange); margin-bottom: 15px; font-size: 22px; }
+.service-card p { color: #aaa; font-size: 14px; line-height: 1.6; }
+
+
+.team-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+.team-member { text-align: center; }
+.team-member img { width: 100%; border-radius: 12px; margin-bottom: 20px; filter: grayscale(100%); transition: 0.5s; border: 1px solid #222; }
+.team-member:hover img { filter: grayscale(0%); border-color: var(--orange); }
+
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+.event-card { background: var(--card); overflow: hidden; border-radius: 8px; border: 1px solid #1a1a1a; height: 100%; }
+.event-card img { width: 100%; height: 240px; object-fit: cover; opacity: 0.6; transition: 0.5s; }
+.event-card:hover img { opacity: 1; }
+.event-info { padding: 25px; }
+.event-info h4 { color: var(--orange); margin-bottom: 10px; font-size: 18px; display: flex; align-items: center; }
+
+
+.audio-player {
+  margin-top: 20px;
+  background: rgba(255, 102, 0, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 102, 0, 0.2);
+}
+.audio-player p { font-size: 11px; color: var(--orange); margin-bottom: 10px; font-weight: 800; letter-spacing: 1px; }
+audio { width: 100%; height: 30px; filter: invert(100%) hue-rotate(180deg) brightness(1.5); }
+
+.pulse {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--orange);
+  border-radius: 50%;
+  margin-right: 10px;
+  animation: pulse-animation 2s infinite;
+}
+@keyframes pulse-animation {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 102, 0, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 102, 0, 0); }
+}
+
+
+.contact-container { 
+  max-width: 800px; 
+  margin: 40px auto 0 auto; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 30px; 
+}
+
+.booking-form { background: var(--card); padding: 40px; border-radius: 8px; border: 1px solid #1a1a1a; }
+.booking-form input, .booking-form select, .booking-form textarea {
+  width: 100%; padding: 15px; margin-bottom: 15px; background: #f1ecec;
+  border: 1px solid #222; color: #0b0b0b; border-radius: 4px; outline: none; font-family: inherit;
+}
+.booking-form button { width: 100%; }
+
+
+.social-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+.contact-btn { 
+  display: block; 
+  padding: 18px; 
+  text-align: center; 
+  text-decoration: none; 
+  border-radius: 4px; 
+  font-weight: 700; 
+  transition: 0.3s; 
+  text-transform: uppercase; 
+}
+.whatsapp { background: #25D366; color: #fff; }
+.tiktok { background: #000; border: 1px solid #444; color: #fff; }
+.mail { background: var(--orange); color: #000; }
+
+.map-container {
+  width: 100%; height: 400px;
+  filter: grayscale(1) invert(0.92) contrast(1.2);
+  border-top: 1px solid rgba(255, 102, 0, 0.3);
+}
+
+footer { padding: 60px; text-align: center; background: #050505; color: #d5740d; font-size: 12px; letter-spacing: 2px; }
+
+@media (max-width: 768px) {
+  .hero { background-position: 75% center; }
+  .navbar { padding: 15px 5%; }
+  .nav-links { display: none; }
+  .section { padding: 80px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">CAMPTON <span>RECORDS</span></div>
+  <div class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#services">SERVICES</a>
+    <a href="#team">TEAM</a>
+    <a href="#events">EVENTS</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>BRINGING YOUR <br><span>MUSIC INTO FOCUS</span></h1>
+    <p>Professional Music Production in Mbarara, Uganda. Premium recording, mixing, and mastering for the modern artist.</p>
+    <button onclick="location.href='#contact'">Book a Session</button>
+  </div>
+</section>
+
+<section id="about" class="section about-section">
+  <h2 class="section-title">Who <span>We Are</span></h2>
+  <div class="about-content">
+    Campton Records is a professional music production studio based in Kakoba, Mbarara Uganda. We specialize in recording, mixing, and mastering music across all genres, delivering industry-quality sound that brings every artist’s vision to life.
+  </div>
+</section>
+
+<section id="services" class="section">
+  <h2 class="section-title">Our <span>Services</span></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Recording</h3>
+      <p>Clean, rich vocals and instruments captured with high-end microphones in our soundproof booths.</p>
+    </div>
+    <div class="service-card">
+      <h3>Mixing</h3>
+      <p>Expert balancing of vocals and beats to ensure your track has professional depth and punch.</p>
+    </div>
+    <div class="service-card">
+      <h3>Mastering</h3>
+      <p>Final sonic polish for radio-ready loudness and clarity across all streaming platforms.</p>
+    </div>
+    <div class="service-card">
+      <h3>Producer Training</h3>
+      <p>Hands-on mentorship for the next generation of music producers in Mbarara.</p>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="section about-section">
+  <h2 class="section-title">The <span>Team</span></h2>
+  <div class="team-container">
+    <div class="team-member">
+      <img src="IMAGES/cee.jpg" alt="Lead Producer">
+      <h4>Lead Producer</h4>
+      <p>Recording & Mixing Specialist</p>
+    </div>
+    <div class="team-member">
+      <img src="IMAGES/sss.jpg" alt="Sound Engineer">
+      <h4>Sound Engineer</h4>
+      <p>Mastering & Studio Setup Expert</p>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="section">
+  <h2 class="section-title">Latest <span>Events & Demos</span></h2>
+  <div class="events-grid">
+    <div class="event-card">
+      <img src="IMAGES/banjo.jpg" alt="Launch">
+      <div class="event-info">
+        <h4><span class="pulse"></span>Studio Launch</h4>
+        <div class="audio-player">
+          <p>NOW PREVIEWING</p>
+          <audio controls><source src="AUDIO/Agaba Banjo _ Kanje.mp3" type="audio/mpeg"></audio>
+        </div>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="IMAGES/ambroy.jpg" alt="Workshop">
+      <div class="event-info">
+        <h4><span class="pulse"></span>Workshop Project</h4>
+        <div class="audio-player">
+          <p>NOW PREVIEWING</p>
+          <audio controls><source src="AUDIO/Ambroy - Just Got Word.mp3" type="audio/mpeg"></audio>
+        </div>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="IMAGES/moth.jpg" alt="Gospel">
+      <div class="event-info">
+        <h4><span class="pulse"></span>Gospel Session</h4>
+        <div class="audio-player">
+          <p>NOW PREVIEWING</p>
+          <audio controls><source src="AUDIO/hossana.mp3" type="audio/mpeg"></audio>
+        </div>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="IMAGES/background.jpg" alt="Acoustic">
+      <div class="event-info">
+        <h4><span class="pulse"></span>Acoustic Live</h4>
+        <div class="audio-player">
+          <p>NOW PREVIEWING</p>
+          <audio controls><source src="AUDIO/Agaba Banjo _ Kanje.mp3" type="audio/mpeg"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section about-section">
+  <h2 class="section-title">Contact & <span>Booking</span></h2>
+  
+  <div class="contact-container">
+    <form class="booking-form" onsubmit="sendBookingEmail(event)">
+      <input id="name" type="text" placeholder="Full Name" required>
+      <input id="email" type="email" placeholder="Email Address" required>
+      <select id="service" required>
+        <option value="">Select Service</option>
+        <option>Recording</option>
+        <option>Mixing</option>
+        <option>Mastering</option>
+        <option>Training</option>
+      </select>
+      <input id="date" type="date" required>
+      <textarea id="message" rows="4" placeholder="Your Message..."></textarea>
+      <button type="submit">Send Request</button>
+    </form>
+
+    <div class="social-buttons-grid">
+      <a href="https://wa.me/256758642742?text=Hello%20Ceenext,%20I%20would%20like%20to%20book%20a%20studio%20ssession." class="contact-btn whatsapp" target="_blank">WhatsApp</a>
+      <a href="https://tiktok.com/@beatsbyceenext" class="contact-btn tiktok" target="_blank">TikTok</a>
+     <a href="mailto:ceenextbeatz@gmail.com" class="contact-btn mail" target="_blank">Email Studio</a>
+    </div>
+  </div>
+</section>
+
+<div class="map-container">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.754712497047!2d30.669866314753516!3d-0.6112819995538526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19d91a62d057778b%3A0x6a2c39e80b8b800c!2sKakoba%2C%20Mbarara!5e0!3m2!1sen!2sug!4v1646298514101!5m2!1sen!2sug" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+<footer>
+  © 2026 CAMPTON RECORDS | KAKOBA MBARARA, UGANDA
+</footer>
+
+<script>
+function sendBookingEmail(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('date').value;
+  const msg = document.getElementById('message').value;
+  
+  const subject = encodeURIComponent("Booking Request from Campton Website");
+  const body = encodeURIComponent(`Hello,\n\nName: ${name}\nService: ${service}\nDate: ${date}\n\nMessage:\n${msg}`);
+  
+  window.location.href = `mailto:ceenextbeatz@gmail.com?subject=${subject}&body=${body}`;
+}
+</script>
+
+</body>
+</html>
